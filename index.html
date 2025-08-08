@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <title>শুভ রক্ষা বন্ধন</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tiro+Bangla:ital@1&family=Hind+Siliguri:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body { margin: 0; padding: 0; background: #2a002a; font-family: 'Hind Siliguri', sans-serif; color: #fff; overflow-x: hidden; }
+    .sparkle-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; overflow: hidden; }
+    .spark { position: absolute; background-color: white; border-radius: 50%; animation: sparkle-animation 5s linear infinite; opacity: 0; }
+    @keyframes sparkle-animation { 0% { transform: translateY(0) scale(0); opacity: 1; } 80% { opacity: 1; } 100% { transform: translateY(100vh) scale(1); opacity: 0; } }
+    .content-wrapper { position: relative; z-index: 2; text-align: center; padding: 20px; }
+    h1 { font-family: 'Tiro Bangla', serif; font-size: 3em; margin-top: 20px; font-weight: 700; color: #ffd700; text-shadow: 0 0 10px #ffd700, 0 0 20px #ffac00; }
+    .image-container { margin: 25px 0; }
+    .rakhi-gif { width: 90%; max-width: 400px; border-radius: 20px; border: 3px solid #ffd700; box-shadow: 0 0 20px rgba(255, 215, 0, 0.5); }
+    p { font-size: 1.2em; line-height: 1.7; color: #f0e6ff; }
+    .buttons { margin-top: 25px; }
+    .share-btn { background: linear-gradient(45deg, #ff57b8, #ff8cce); color: white; padding: 14px 30px; font-size: 1.1em; font-weight: bold; border: none; border-radius: 30px; cursor: pointer; margin: 8px; text-decoration: none; display: inline-block; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(255, 87, 184, 0.4); }
+    .share-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(255, 87, 184, 0.6); }
+    #sender-section { margin-top: 35px; background-color: rgba(255, 255, 255, 0.1); padding: 25px; border-radius: 15px; backdrop-filter: blur(5px); max-width: 500px; margin-left: auto; margin-right: auto; border: 1px solid rgba(255, 255, 255, 0.2); }
+    #sender-section p:first-child {
+        font-size: 1.25em; /* নতুন টেক্সটকে বড় করার জন্য */
+        font-weight: bold;
+        color: #fff;
+    }
+    input[type="text"] { padding: 12px; border: 1px solid #ddd; border-radius: 25px; font-size: 1em; width: 80%; max-width: 320px; font-family: 'Hind Siliguri', sans-serif; text-align: center; background-color: #fff; color: #333; margin-top: 10px; }
+    .sender-name { font-weight: bold; color: #fff; font-size: 1.25em; margin-top: 15px; padding: 12px; background-color: rgba(255, 87, 184, 0.5); border-radius: 10px; }
+    .footer { margin-top: 40px; font-size: 0.9em; color: #ccc; }
+
+    /* বিজ্ঞাপন Modal-এর স্টাইল */
+    #ad-modal {
+        display: none;
+        position: fixed;
+        z-index: 1000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.7);
+        justify-content: center;
+        align-items: center;
+        backdrop-filter: blur(5px);
+    }
+    .modal-content {
+        background-color: #fefefe;
+        color: #333;
+        padding: 20px;
+        border-radius: 10px;
+        text-align: center;
+        max-width: 90%;
+        width: 400px;
+        box-shadow: 0 5px 25px rgba(0,0,0,0.3);
+    }
+    .modal-content iframe {
+        width: 100%;
+        height: 250px;
+        border: 1px solid #ccc;
+    }
+    #confirm-share-btn {
+        background-color: #28a745;
+        color: white;
+        padding: 12px 20px;
+        border: none;
+        border-radius: 5px;
+        font-size: 1.1em;
+        font-weight: bold;
+        cursor: pointer;
+        margin-top: 15px;
+        width: 100%;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="sparkle-container"></div>
+  
+  <div class="content-wrapper">
+    <h1>🎁 শুভ রাখি বন্ধন 🎁</h1>
+    <div class="image-container">
+      <img src="RakshaBandhan123.gif" alt="রাখি বন্ধন GIF" class="rakhi-gif">
+    </div>
+    <p>ভাই-বোনের অটুট সম্পর্কের এই পবিত্র দিনে, ভালোবাসা ও বিশ্বাস চিরকাল অটুট থাকুক। 💝</p>
+    <div id="sender-section">
+      <!-- এখানে টেক্সট পরিবর্তন করা হয়েছে -->
+      <p>আপনি নিজের বন্ধু বান্ধব অথবা ভাই বা বোনকে পাঠান</p>
+      <input type="text" id="senderInput" placeholder="শেয়ার করার আগে এখানে আপনার নাম লিখুন" oninput="updateSenderNameDisplay()">
+      <p id="senderDisplay" class="sender-name" style="display:none;"></p>
+    </div>
+    <div class="buttons">
+      <a class="share-btn" href="#" onclick="showAdModal(event, 'whatsapp')">📱 WhatsApp</a>
+      <a class="share-btn" href="#" onclick="showAdModal(event, 'messenger')">💬 Messenger</a>
+    </div>
+    <div class="footer">© 2025 Biplab</div>
+  </div>
+
+  <!-- বিজ্ঞাপন Modal (বিজ্ঞাপনটি এখানে আগে থেকেই লোড হবে) -->
+  <div id="ad-modal">
+    <div class="modal-content">
+      <p>শেয়ার করার আগে অনুগ্রহ করে বিজ্ঞাপনটি দেখুন।</p>
+      <iframe src="https://www.profitableratecpm.com/q8vs29nv?key=565f24e12418051f7412eec3e075fd7d" title="Advertisement"></iframe>
+      <button id="confirm-share-btn" onclick="performShare()">বিজ্ঞাপনটি বন্ধ করে শেয়ার করুন</button>
+    </div>
+  </div>
+
+  <script>
+    const pageUrl = window.location.href;
+    let pendingShareAction = null; 
+
+    const sparkleContainer = document.querySelector('.sparkle-container');
+    for (let i = 0; i < 100; i++) {
+        const spark = document.createElement('div');
+        spark.className = 'spark';
+        const size = Math.random() * 3 + 1;
+        spark.style.width = `${size}px`;
+        spark.style.height = `${size}px`;
+        spark.style.left = `${Math.random() * 100}%`;
+        spark.style.animationDelay = `${Math.random() * 5}s`;
+        spark.style.animationDuration = `${Math.random() * 3 + 2}s`;
+        sparkleContainer.appendChild(spark);
+    }
+  
+    function updateSenderNameDisplay() {
+      const name = document.getElementById("senderInput").value.trim();
+      const display = document.getElementById("senderDisplay");
+      if (name) {
+        display.style.display = "block";
+        display.innerText = `এই শুভেচ্ছা বার্তাটি পাঠিয়েছেন: ${name}`;
+      } else {
+        display.style.display = "none";
+      }
+    }
+
+    function showAdModal(event, actionType) {
+      event.preventDefault();
+      pendingShareAction = actionType;
+      document.getElementById('ad-modal').style.display = 'flex';
+    }
+
+    function performShare() {
+      document.getElementById('ad-modal').style.display = 'none';
+      
+      const name = document.getElementById("senderInput").value.trim();
+      const shareMessage = name ? `"${name}" আপনাকে রাখির শুভেচ্ছা জানিয়েছেন! দেখুন: ${pageUrl}` : `শুভ রাখি বন্ধন! এই সুন্দর শুভেচ্ছাটি দেখুন: ${pageUrl}`;
+      const encodedMessage = encodeURIComponent(shareMessage);
+
+      switch (pendingShareAction) {
+        case 'whatsapp':
+          window.location.href = `https://wa.me/?text=${encodedMessage}`;
+          break;
+        case 'messenger':
+          window.location.href = `fb-messenger://share/?link=${encodeURIComponent(pageUrl)}`;
+          break;
+      }
+      pendingShareAction = null;
+    }
+  </script>
+
+</body>
+</html>
